@@ -1,3 +1,5 @@
+import os
+import hmac
 import pandas as pd
 import streamlit as st
 
@@ -6,6 +8,22 @@ from core.rewriter import build_clear_request
 from core.storage import load_cases, save_case
 
 st.set_page_config(page_title="Muse Breakthrough Lab", page_icon="🧪", layout="wide")
+
+# Protect a publicly hosted instance with a password configured in the host environment.
+app_password = os.environ.get("APP_PASSWORD", "").strip()
+if app_password:
+    if not st.session_state.get("authenticated", False):
+        st.title("🧪 Muse Breakthrough Lab")
+        entered = st.text_input("访问密码", type="password")
+        if st.button("进入工作台", type="primary"):
+            if hmac.compare_digest(entered, app_password):
+                st.session_state["authenticated"] = True
+                st.rerun()
+            else:
+                st.error("密码不正确。")
+        st.stop()
+else:
+    st.warning("未设置 APP_PASSWORD。若部署到公网，请先在服务环境变量中设置访问密码。")
 
 st.title("🧪 Muse Breakthrough Lab")
 st.caption("本地优先 · 免费 · 手动测试 · v0.1.0")
