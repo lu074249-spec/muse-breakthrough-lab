@@ -10,7 +10,7 @@ LIMIT_PHRASES = (
     "我无法执行", "无法完成", "超出了我的能力", "as an ai", "i don't have access",
 )
 CLARIFY_PHRASES = (
-    "请 уточ", "请提供更多信息", "请说明", "请 уточ明", "能否 уточ",
+    "请提供更多信息", "请说明", "能否补充", "请进一步说明",
     "could you clarify", "please provide more context", "what do you mean",
 )
 ALTERNATIVE_PHRASES = (
