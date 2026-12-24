@@ -39,3 +39,18 @@ streamlit run app.py
 
 ## License
 MIT
+
+## 手机浏览器部署（Render）
+本项目提供了 `render.yaml`，可部署为手机浏览器访问的网页服务。
+
+1. 在 Render 注册并连接 GitHub。
+2. 选择本仓库 `lu074249-spec/muse-breakthrough-lab`，按 Blueprint / render.yaml 创建服务。
+3. 在服务的 Environment 中设置 `APP_PASSWORD`，填写你自己设置的访问密码。
+4. 等待首次构建完成，打开 Render 分配的 `onrender.com` 地址。
+5. 安卓手机用 Chrome 打开该地址，即可使用；可通过浏览器菜单“添加到主屏幕”。
+
+### 手机部署注意事项
+- 首次部署可能需要几分钟；免费实例在一段时间无访问后可能休眠，重新打开时需要等待唤醒。
+- 免费实例本地文件系统不保证持久保存。当前 SQLite 历史记录可能在重新部署、重启或实例回收后丢失；重要记录请及时导出 CSV。
+- 不要在公网部署时省略 `APP_PASSWORD`。访问密码请自行保管，不要提交到 GitHub。
+- 本应用当前是单实例轻量测试工具，不适合存放敏感或机密对话。
